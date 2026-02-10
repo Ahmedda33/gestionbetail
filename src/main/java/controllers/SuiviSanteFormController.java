@@ -153,10 +153,14 @@ public class SuiviSanteFormController {
                     onSaveCallback.run();
                 }
 
-                closeForm();
-                showAlert(Alert.AlertType.INFORMATION, "Succès", "Suivi enregistré avec succès");
+                Platform.runLater(() -> {
+                    closeForm();
+                    showAlert(Alert.AlertType.INFORMATION, "Succès", "Suivi enregistré avec succès");
+                });
             } catch (SQLException e) {
-                showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'enregistrement : " + e.getMessage());
+                Platform.runLater(() -> {
+                    showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'enregistrement : " + e.getMessage());
+                });
             }
         }).start();
     }

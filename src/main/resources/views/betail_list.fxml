@@ -8,10 +8,10 @@
     <top>
         <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ecf0f1; -fx-border-width: 0 0 1 0;">
             <HBox spacing="10" style="-fx-alignment: center-left;">
-                <Label text="Gestion des Animaux" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="🐄 Gestion des Animaux" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="searchField" promptText="Rechercher..." style="-fx-padding: 8; -fx-min-width: 200;"/>
-                <ComboBox fx:id="filterType" promptText="Filtrer par type" style="-fx-padding: 8;"/>
+                <TextField fx:id="searchField" promptText="🔍 Rechercher..." style="-fx-padding: 8; -fx-min-width: 200;"/>
+                <ComboBox fx:id="filterType" promptText="📋 Filtrer par type" style="-fx-padding: 8;"/>
                 <Button text="➕ Ajouter Animal" styleClass="btn-success" onAction="#addNewAnimal" style="-fx-padding: 10 20; -fx-font-size: 12;"/>
             </HBox>
         </VBox>

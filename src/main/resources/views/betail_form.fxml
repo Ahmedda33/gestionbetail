@@ -5,7 +5,7 @@
 <?import javafx.geometry.Insets?>
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BetailFormController" spacing="15" style="-fx-padding: 20; -fx-background-color: white;" prefHeight="400" prefWidth="500">
-    <Label text="Ajouter / Modifier Animal" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    <Label text="🐄 Ajouter / Modifier Animal" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
     
     <Separator style="-fx-padding: 5;"/>
 
@@ -16,43 +16,43 @@
         </columnConstraints>
 
         <!-- Type -->
-        <Label text="Type :" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label text="🏷️ Type :" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
         <ComboBox fx:id="typeField" prefWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
         <!-- Sexe -->
-        <Label text="Sexe :" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label text="⚧️ Sexe :" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
         <ComboBox fx:id="sexeField" prefWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
         <!-- Race -->
-        <Label text="Race :" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label text="🐴 Race :" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
         <TextField fx:id="raceField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
         <!-- Âge -->
-        <Label text="Âge (ans) :" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label text="📅 Âge (ans) :" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
         <Spinner fx:id="ageField" prefWidth="Infinity" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
         <!-- Poids -->
-        <Label text="Poids (kg) :" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label text="⚖️ Poids (kg) :" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
         <TextField fx:id="poidsField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
         <!-- État de santé -->
-        <Label text="État de Santé :" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <Label text="💉 État de Santé :" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
         <ComboBox fx:id="etatSanteField" prefWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
         <!-- Date d'acquisition -->
-        <Label text="Date Acquisition :" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <Label text="📆 Date Acquisition :" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
         <DatePicker fx:id="dateField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
 
         <!-- Parcelle -->
-        <Label text="Parcelle ID :" style="-fx-font-weight: bold;" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <Label text="🏞️ Parcelle ID :" style="-fx-font-weight: bold;" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
         <Spinner fx:id="parcelleField" prefWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
     </GridPane>
 
     <Separator/>
 
     <HBox spacing="10" style="-fx-alignment: center-right;">
-        <Button text="Annuler" styleClass="btn-secondary" onAction="#cancel" style="-fx-padding: 10 20;"/>
-        <Button text="Enregistrer" styleClass="btn-success" onAction="#save" style="-fx-padding: 10 20;"/>
+        <Button text="❌ Annuler" styleClass="btn-secondary" onAction="#cancel" style="-fx-padding: 10 20;"/>
+        <Button text="✅ Enregistrer" styleClass="btn-success" onAction="#save" style="-fx-padding: 10 20;"/>
     </HBox>
 
 </VBox>

@@ -1,6 +1,7 @@
 package controllers;
 
 import entities.Betail;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -178,10 +179,14 @@ public class BetailFormController {
                     onSaveCallback.run();
                 }
 
-                closeForm();
-                showAlert(Alert.AlertType.INFORMATION, "Succès", "Animal enregistré avec succès");
+                Platform.runLater(() -> {
+                    closeForm();
+                    showAlert(Alert.AlertType.INFORMATION, "Succès", "Animal enregistré avec succès");
+                });
             } catch (SQLException e) {
-                showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'enregistrement : " + e.getMessage());
+                Platform.runLater(() -> {
+                    showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'enregistrement : " + e.getMessage());
+                });
             }
         }).start();
     }
