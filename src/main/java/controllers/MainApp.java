@@ -26,6 +26,10 @@ public class MainApp extends Application {
         // Créer la scène
         Scene scene = new Scene(root, 1200, 700);
         
+        // Charger le stylesheet
+        String cssResource = getClass().getResource("/css/styles.css").toExternalForm();
+        scene.getStylesheets().add(cssResource);
+        
         // Configurer la fenêtre
         primaryStage.setTitle("Gestion Bétail - Système de Gestion des Animaux");
         primaryStage.setScene(scene);

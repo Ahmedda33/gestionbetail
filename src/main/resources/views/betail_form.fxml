@@ -75,7 +75,4 @@
         <Button text="Enregistrer" styleClass="btn-success" onAction="#save" style="-fx-padding: 10 20;"/>
     </HBox>
 
-    <stylesheets>
-        <String fx:value="/css/styles.css"/>
-    </stylesheets>
 </VBox>

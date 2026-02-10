@@ -26,7 +26,4 @@
         </StackPane>
     </center>
 
-    <stylesheets>
-        <String fx:value="/css/styles.css"/>
-    </stylesheets>
 </BorderPane>

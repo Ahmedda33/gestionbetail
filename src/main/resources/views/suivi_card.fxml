@@ -59,7 +59,4 @@
         </HBox>
     </VBox>
 
-    <stylesheets>
-        <String fx:value="/css/styles.css"/>
-    </stylesheets>
 </VBox>
