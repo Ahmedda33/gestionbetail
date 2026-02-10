@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" spacing="15" style="-fx-padding: 20; -fx-background-color: white;" prefHeight="400" prefWidth="500">
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BetailFormController" spacing="15" style="-fx-padding: 20; -fx-background-color: white;" prefHeight="400" prefWidth="500">
     <Label text="Ajouter / Modifier Animal" style="-fx-font-size: 18; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
     
     <Separator style="-fx-padding: 5;"/>
@@ -17,24 +17,11 @@
 
         <!-- Type -->
         <Label text="Type :" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="typeField" prefWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1">
-            <items>
-                <String fx:value="Bovin"/>
-                <String fx:value="Ovin"/>
-                <String fx:value="Caprin"/>
-                <String fx:value="Équin"/>
-                <String fx:value="Porcin"/>
-            </items>
-        </ComboBox>
+        <ComboBox fx:id="typeField" prefWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
         <!-- Sexe -->
         <Label text="Sexe :" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="sexeField" prefWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1">
-            <items>
-                <String fx:value="Mâle"/>
-                <String fx:value="Femelle"/>
-            </items>
-        </ComboBox>
+        <ComboBox fx:id="sexeField" prefWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
         <!-- Race -->
         <Label text="Race :" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
@@ -50,14 +37,7 @@
 
         <!-- État de santé -->
         <Label text="État de Santé :" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
-        <ComboBox fx:id="etatSanteField" prefWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1">
-            <items>
-                <String fx:value="Excellent"/>
-                <String fx:value="Bon"/>
-                <String fx:value="Moyen"/>
-                <String fx:value="Mauvais"/>
-            </items>
-        </ComboBox>
+        <ComboBox fx:id="etatSanteField" prefWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
         <!-- Date d'acquisition -->
         <Label text="Date Acquisition :" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>

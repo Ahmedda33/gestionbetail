@@ -3,7 +3,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" style="-fx-border-color: #ecf0f1; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-color: #f8f9fa; -fx-padding: 15;" spacing="10" prefWidth="600">
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.SuiviSanteCardController" style="-fx-border-color: #ecf0f1; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-color: #f8f9fa; -fx-padding: 15;" spacing="10" prefWidth="600">
     <!-- Suivi Card for display in list -->
     <VBox spacing="8">
         <!-- Header -->

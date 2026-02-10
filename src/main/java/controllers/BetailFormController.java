@@ -47,7 +47,17 @@ public class BetailFormController {
     public void initialize() {
         betailService = new BetailService();
         initializeSpinners();
+        initializeComboBoxes();
         dateField.setValue(LocalDate.now());
+    }
+
+    /**
+     * Initialise les ComboBoxes avec leurs valeurs
+     */
+    private void initializeComboBoxes() {
+        typeField.getItems().addAll("Bovin", "Ovin", "Caprin", "Équin", "Porcin");
+        sexeField.getItems().addAll("Mâle", "Femelle");
+        etatSanteField.getItems().addAll("Excellent", "Bon", "Moyen", "Mauvais");
     }
 
     /**
