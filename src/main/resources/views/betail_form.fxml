@@ -76,6 +76,6 @@
     </HBox>
 
     <stylesheets>
-        <String resourcePath="/css/styles.css"/>
+        <String fx:value="/css/styles.css"/>
     </stylesheets>
 </VBox>
