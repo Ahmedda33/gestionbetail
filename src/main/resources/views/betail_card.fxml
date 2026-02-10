@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" style="-fx-border-color: #ecf0f1; -fx-border-width: 1; -fx-border-radius: 8; -fx-background-color: white; -fx-padding: 15;" spacing="10" prefWidth="280" prefHeight="350">
+    <!-- Animal Card for display in list -->
+    <VBox spacing="8">
+        <!-- Header with ID and Type -->
+        <HBox spacing="10" style="-fx-alignment: center-left;">
+            <Label fx:id="animalType" style="-fx-font-size: 14; -fx-font-weight: bold; -fx-text-fill: #2c3e50; -fx-min-width: 150;"/>
+            <Label fx:id="animalSexe" style="-fx-font-size: 12; -fx-padding: 4 8; -fx-background-color: #3498db; -fx-text-fill: white; -fx-border-radius: 4;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="..." onAction="#showMenu" style="-fx-padding: 5 10; -fx-font-size: 10;"/>
+        </HBox>
+
+        <Separator style="-fx-padding: 5;"/>
+
+        <!-- Details -->
+        <GridPane hgap="10" vgap="8">
+            <columnConstraints>
+                <ColumnConstraints percentWidth="50"/>
+                <ColumnConstraints percentWidth="50"/>
+            </columnConstraints>
+
+            <Label text="Race :" style="-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="animalRace" style="-fx-font-size: 11; -fx-text-fill: #2c3e50;" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="Âge :" style="-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label fx:id="animalAge" style="-fx-font-size: 11; -fx-text-fill: #2c3e50;" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Poids :" style="-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label fx:id="animalPoids" style="-fx-font-size: 11; -fx-text-fill: #2c3e50;" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="État :" style="-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label fx:id="animalEtat" style="-fx-font-size: 11; -fx-text-fill: #27ae60; -fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+            <Label text="Parcelle :" style="-fx-font-size: 11; -fx-font-weight: bold; -fx-text-fill: #7f8c8d;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label fx:id="animalParcelle" style="-fx-font-size: 11; -fx-text-fill: #2c3e50;" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <Separator style="-fx-padding: 5;"/>
+
+        <!-- Action Buttons -->
+        <HBox spacing="8" style="-fx-alignment: center;">
+            <Button fx:id="editBtn" text="✏️ Éditer" styleClass="btn-info" style="-fx-padding: 8 15; -fx-font-size: 11;" onAction="#editAnimal"/>
+            <Button fx:id="deleteBtn" text="🗑️ Supprimer" styleClass="btn-danger" style="-fx-padding: 8 15; -fx-font-size: 11;" onAction="#deleteAnimal"/>
+            <Button fx:id="healthBtn" text="🏥 Santé" styleClass="btn-primary" style="-fx-padding: 8 15; -fx-font-size: 11;" onAction="#viewHealth"/>
+        </HBox>
+    </VBox>
+
+    <stylesheets>
+        <String resourcePath="/css/styles.css"/>
+    </stylesheets>
+</VBox>

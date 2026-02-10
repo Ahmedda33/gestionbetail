@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.MainController">
+    <top>
+        <VBox style="-fx-background-color: #2c3e50; -fx-padding: 15;">
+            <HBox spacing="10" style="-fx-alignment: center-left;">
+                <Label text="Gestion Bétail" style="-fx-font-size: 24; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="🏠 Animaux" styleClass="btn-primary" onAction="#showBetailView" style="-fx-padding: 8 15; -fx-font-size: 12;"/>
+                <Button text="🏥 Suivi Santé" styleClass="btn-primary" onAction="#showSuiviView" style="-fx-padding: 8 15; -fx-font-size: 12;"/>
+                <Button text="⚙️ Paramètres" styleClass="btn-primary" onAction="#showSettings" style="-fx-padding: 8 15; -fx-font-size: 12;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="mainContent" style="-fx-background-color: #ecf0f1;">
+            <VBox style="-fx-alignment: center;">
+                <Label text="Bienvenue dans le Système de Gestion du Bétail" style="-fx-font-size: 28; -fx-text-fill: #2c3e50;"/>
+                <Label text="Sélectionnez une option du menu pour commencer" style="-fx-font-size: 14; -fx-text-fill: #7f8c8d; -fx-padding: 10;"/>
+            </VBox>
+        </StackPane>
+    </center>
+
+    <stylesheets>
+        <String resourcePath="/css/styles.css"/>
+    </stylesheets>
+</BorderPane>
