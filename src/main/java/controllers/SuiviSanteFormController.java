@@ -19,6 +19,9 @@ import java.time.LocalDate;
 public class SuiviSanteFormController {
 
     @FXML
+    private ComboBox<String> troupeauField;
+
+    @FXML
     private ComboBox<String> animalField;
 
     @FXML
@@ -40,32 +43,64 @@ public class SuiviSanteFormController {
     private BetailService betailService;
     private SuiviSante currentSuivi;
     private Runnable onSaveCallback;
-    private java.util.List<Betail> animaux;
+    private java.util.List<Betail> allAnimaux;
+    private java.util.Map<String, java.util.List<Betail>> animalsByType;
 
     @FXML
     public void initialize() {
         suiviService = new SuiviSanteService();
         betailService = new BetailService();
+        animalsByType = new java.util.HashMap<>();
         dateField.setValue(LocalDate.now());
         loadAnimaux();
+        initializeTroupeauListener();
     }
 
     /**
-     * Charge la liste des animaux
+     * Charge la liste des animaux et les groupe par type (troupeau)
      */
     private void loadAnimaux() {
         new Thread(() -> {
             try {
-                animaux = betailService.afficher();
+                allAnimaux = betailService.afficher();
+                
+                // Grouper les animaux par type
+                animalsByType.clear();
+                for (Betail a : allAnimaux) {
+                    String type = a.getType();
+                    animalsByType.computeIfAbsent(type, k -> new java.util.ArrayList<>()).add(a);
+                }
+                
+                // Ajouter les types de troupeaux dans le ComboBox
                 Platform.runLater(() -> {
-                    for (Betail a : animaux) {
-                        animalField.getItems().add(a.getId_betail() + " - " + a.getType() + " (" + a.getRace() + ")");
-                    }
+                    troupeauField.getItems().clear();
+                    troupeauField.getItems().addAll(animalsByType.keySet());
+                    troupeauField.getItems().sort(java.util.Comparator.naturalOrder());
                 });
             } catch (SQLException e) {
                 System.err.println("❌ Erreur lors du chargement des animaux : " + e.getMessage());
             }
         }).start();
+    }
+
+    /**
+     * Initialise le listener pour le changement de troupeau
+     */
+    private void initializeTroupeauListener() {
+        troupeauField.valueProperty().addListener((obs, old, newVal) -> {
+            if (newVal != null && !newVal.isEmpty()) {
+                animalField.getItems().clear();
+                java.util.List<Betail> animauxDeTroupeau = animalsByType.get(newVal);
+                if (animauxDeTroupeau != null) {
+                    for (Betail a : animauxDeTroupeau) {
+                        // Format: "Type (ID)" - example: "ovin (11)"
+                        animalField.getItems().add(a.getType().toLowerCase() + " (" + a.getId_betail() + ")");
+                    }
+                }
+            } else {
+                animalField.getItems().clear();
+            }
+        });
     }
 
     /**
@@ -121,7 +156,10 @@ public class SuiviSanteFormController {
 
         new Thread(() -> {
             try {
-                int animalId = Integer.parseInt(animalField.getValue().split(" ")[0]);
+                // Extraire l'ID de la chaîne "type (ID)"
+                String animalValue = animalField.getValue();
+                String idStr = animalValue.substring(animalValue.lastIndexOf("(") + 1, animalValue.lastIndexOf(")"));
+                int animalId = Integer.parseInt(idStr);
 
                 SuiviSante suivi;
                 if (currentSuivi != null) {

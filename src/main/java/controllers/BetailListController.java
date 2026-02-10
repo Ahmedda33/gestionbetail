@@ -46,7 +46,21 @@ public class BetailListController {
      * Initialise les filtres
      */
     private void initializeFilters() {
-        filterType.getItems().addAll("Tous", "Bovin", "Ovin", "Caprin", "Équin", "Porcin");
+        filterType.getItems().addAll(
+            "Tous",
+            "Bovin",
+            "Ovin",
+            "Caprin",
+            "Équin",
+            "Porcin",
+            "Volaille",
+            "Canard",
+            "Oie",
+            "Lapin",
+            "Alpaca",
+            "Mouton",
+            "Âne"
+        );
         filterType.setValue("Tous");
 
         // Listener pour les changements de filtre

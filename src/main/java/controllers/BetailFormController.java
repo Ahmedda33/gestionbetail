@@ -56,7 +56,21 @@ public class BetailFormController {
      * Initialise les ComboBoxes avec leurs valeurs
      */
     private void initializeComboBoxes() {
-        typeField.getItems().addAll("Bovin", "Ovin", "Caprin", "Équin", "Porcin");
+        // Types d'animaux agricoles (Troupeaux)
+        typeField.getItems().addAll(
+            "Bovin",      // Cattle
+            "Ovin",       // Sheep
+            "Caprin",     // Goat
+            "Équin",      // Horse
+            "Porcin",     // Pig
+            "Volaille",   // Poultry
+            "Canard",     // Duck
+            "Oie",        // Goose
+            "Lapin",      // Rabbit
+            "Alpaca",     // Alpaca
+            "Mouton",     // Ram
+            "Âne"         // Donkey
+        );
         sexeField.getItems().addAll("Mâle", "Femelle");
         etatSanteField.getItems().addAll("Excellent", "Bon", "Moyen", "Mauvais");
     }
