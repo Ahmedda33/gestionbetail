@@ -58,6 +58,12 @@ public class SuiviSanteListController {
                 Platform.runLater(this::displaySuivis);
             } catch (SQLException e) {
                 System.err.println("❌ Erreur lors du chargement des suivis : " + e.getMessage());
+                Platform.runLater(() -> {
+                    listContainer.getChildren().clear();
+                    Label error = new Label("⚠️ Impossible de charger les suivis.\n\nVérifiez que MySQL est en cours d'exécution.");
+                    error.setStyle("-fx-font-size: 14; -fx-text-fill: #e74c3c; -fx-wrap-text: true;");
+                    listContainer.getChildren().add(error);
+                });
             }
         }).start();
     }

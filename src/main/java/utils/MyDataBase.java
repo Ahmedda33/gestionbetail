@@ -10,7 +10,7 @@ public class MyDataBase {
     private Connection connection;
 
     // Configuration de la base de données
-    private final String URL = "jdbc:mysql://localhost:3306/gestionbetail";
+    private final String URL = "jdbc:mysql://localhost:3306/gestionbetail?autoReconnect=true";
     private final String USER = "root";
     private final String PASSWORD = "";
 
@@ -40,8 +40,20 @@ public class MyDataBase {
         return instance;
     }
 
-    // Getter pour la connexion
+    // Getter pour la connexion - avec vérification de la validité
     public Connection getConnection() {
+        try {
+            // Vérifier si la connexion est toujours valide
+            if (connection != null && !connection.isClosed() && connection.isValid(2)) {
+                return connection;
+            }
+            // Si la connexion est fermée, créer une nouvelle
+            System.out.println("⚠️ Connexion perdue, reconnexion...");
+            connection = DriverManager.getConnection(URL, USER, PASSWORD);
+            System.out.println("✅ Reconnexion à MySQL établie !");
+        } catch (SQLException e) {
+            System.err.println("❌ Erreur lors de la vérification/reconnexion : " + e.getMessage());
+        }
         return connection;
     }
 }

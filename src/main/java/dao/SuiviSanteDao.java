@@ -55,6 +55,12 @@ public class SuiviSanteDao implements ISuiviSanteDao {
     @Override
     public List<SuiviSante> readAll() throws SQLException {
         List<SuiviSante> suivis = new ArrayList<>();
+        
+        if (connection == null || connection.isClosed()) {
+            System.err.println("❌ Erreur: Connexion à la base de données non disponible !");
+            throw new SQLException("Connexion à la base de données fermée ou indisponible");
+        }
+        
         String query = "SELECT * FROM suivi_sante";
 
         try (Statement st = connection.createStatement();

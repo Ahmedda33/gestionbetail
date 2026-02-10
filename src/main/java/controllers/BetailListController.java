@@ -66,6 +66,12 @@ public class BetailListController {
                 Platform.runLater(this::displayAnimaux);
             } catch (SQLException e) {
                 System.err.println("❌ Erreur lors du chargement des animaux : " + e.getMessage());
+                Platform.runLater(() -> {
+                    cardContainer.getChildren().clear();
+                    Label error = new Label("⚠️ Impossible de charger les animaux.\n\nVérifiez que MySQL est en cours d'exécution.");
+                    error.setStyle("-fx-font-size: 14; -fx-text-fill: #e74c3c; -fx-wrap-text: true;");
+                    cardContainer.getChildren().add(error);
+                });
             }
         }).start();
     }

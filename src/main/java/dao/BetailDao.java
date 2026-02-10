@@ -57,6 +57,12 @@ public class BetailDao implements IBetailDao {
     @Override
     public List<Betail> readAll() throws SQLException {
         List<Betail> animaux = new ArrayList<>();
+        
+        if (connection == null || connection.isClosed()) {
+            System.err.println("❌ Erreur: Connexion à la base de données non disponible !");
+            throw new SQLException("Connexion à la base de données fermée ou indisponible");
+        }
+        
         String query = "SELECT * FROM betail";
 
         try (Statement st = connection.createStatement();
