@@ -25,7 +25,7 @@
 
         <!-- Race -->
         <Label text="🐴 Race :" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
-        <TextField fx:id="raceField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <ComboBox fx:id=\"raceField\" prefWidth=\"Infinity\" GridPane.rowIndex=\"2\" GridPane.columnIndex=\"1\"/>
 
         <!-- Âge -->
         <Label text="📅 Âge (ans) :" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>

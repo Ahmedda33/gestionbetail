@@ -54,6 +54,7 @@ public class BetailListController {
             "Équin",
             "Porcin",
             "Volaille",
+            "Poulet",
             "Canard",
             "Oie",
             "Lapin",

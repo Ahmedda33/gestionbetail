@@ -20,10 +20,10 @@ public class BetailFormController {
     private ComboBox<String> typeField;
 
     @FXML
-    private ComboBox<String> sexeField;
+    private ComboBox<String> raceField;
 
     @FXML
-    private TextField raceField;
+    private ComboBox<String> sexeField;
 
     @FXML
     private Spinner<Integer> ageField;
@@ -43,13 +43,101 @@ public class BetailFormController {
     private BetailService betailService;
     private Betail currentAnimal;
     private Runnable onSaveCallback;
+    private java.util.Map<String, java.util.List<String>> racesParType;
 
     @FXML
     public void initialize() {
         betailService = new BetailService();
+        initializeRacesMap();
         initializeSpinners();
         initializeComboBoxes();
+        initializeTypeListener();
         dateField.setValue(LocalDate.now());
+    }
+
+    /**
+     * Initialise la carte des races par type d'animal
+     */
+    private void initializeRacesMap() {
+        racesParType = new java.util.HashMap<>();
+        
+        // Races de Bovin (Cattle)
+        racesParType.put("Bovin", java.util.Arrays.asList(
+            "Holstein", "Charolais", "Limousin", "Normande", "Blonde d'Aquitaine",
+            "Hereford", "Simmental", "Montbéliarde", "Prim'Holstein", "Tarentaise"
+        ));
+        
+        // Races d'Ovin (Sheep)
+        racesParType.put("Ovin", java.util.Arrays.asList(
+            "Mérinos", "Berrichon", "Île-de-France", "Charollais", "Dorset",
+            "Romney", "Texel", "Lacaune", "Suffolk", "Hampshire"
+        ));
+        
+        // Races de Caprin (Goat)
+        racesParType.put("Caprin", java.util.Arrays.asList(
+            "Alpine", "Saanen", "Toggenbourgienne", "Corse", "Pyrénéenne",
+            "Rove", "Angora", "Chamoisée", "Boer", "Valais"
+        ));
+        
+        // Races d'Équin (Horse)
+        racesParType.put("Équin", java.util.Arrays.asList(
+            "Pur-sang", "Arabe", "Quarter Horse", "Appaloosa", "Frison",
+            "Percheron", "Comtois", "Breton", "Anglo-arabe", "Haflinger"
+        ));
+        
+        // Races de Porcin (Pig)
+        racesParType.put("Porcin", java.util.Arrays.asList(
+            "Duroc", "Landrace", "Large Black", "Large White", "Gascon",
+            "Basque", "Schwäbisch-Hällisches", "Mangalitsa", "Tamworth", "Mulefoot"
+        ));
+        
+        // Races de Volaille (Poultry/Chicken)
+        racesParType.put("Volaille", java.util.Arrays.asList(
+            "Leghorn", "Rhode Island Red", "Wyandotte", "Orpington", "Cochinchinoise",
+            "Brahma", "Sussex", "Australorp", "Welsummer", "Faverolles"
+        ));
+        
+        // Races de Poulet (Chicken)
+        racesParType.put("Poulet", java.util.Arrays.asList(
+            "Leghorn", "Rhode Island Red", "Wyandotte", "Orpington", "Cochinchinoise",
+            "Brahma", "Sussex", "Australorp", "Welsummer", "Faverolles"
+        ));
+        
+        // Races de Canard (Duck)
+        racesParType.put("Canard", java.util.Arrays.asList(
+            "Pékin", "Khaki Campbell", "Cayuga", "Muscovy", "Call",
+            "Rouen", "Runner Indien", "Aylesbury", "Crested", "Sarcelle"
+        ));
+        
+        // Races d'Oie (Goose)
+        racesParType.put("Oie", java.util.Arrays.asList(
+            "Toulouse", "Émyde", "Toulouse grise", "Sebastopol", "Pilgrim",
+            "Oie de Guinée", "Oie cendrée", "Oie des neiges", "Oie du Canada", "Oie d'Égypte"
+        ));
+        
+        // Races de Lapin (Rabbit)
+        racesParType.put("Lapin", java.util.Arrays.asList(
+            "Géant des Flandres", "Fauve de Bourgogne", "Blanc de Hotot", "Chinchilla", "Angora",
+            "Rex", "Tampon", "Bélier français", "Argent", "Papillon"
+        ));
+        
+        // Races d'Alpaca
+        racesParType.put("Alpaca", java.util.Arrays.asList(
+            "Huacaya", "Suri", "Blanc", "Noir", "Fauve",
+            "Gris", "Marron", "Bicolore", "Tricolore", "Appaloosa"
+        ));
+        
+        // Races de Mouton (Ram)
+        racesParType.put("Mouton", java.util.Arrays.asList(
+            "Mérinos", "Dorper", "Kathadin", "Suffolk", "Hampshire",
+            "Cheviot", "Cheviot Écossais", "Corriedale", "Targhee", "Polypay"
+        ));
+        
+        // Races d'Âne (Donkey)
+        racesParType.put("Âne", java.util.Arrays.asList(
+            "Baudet du Poitou", "Âne gris", "Âne blanc", "Âne noir", "Somali",
+            "Catalagnette", "Normand", "Bourguignon", "Aubernois", "Âne miniature"
+        ));
     }
 
     /**
@@ -64,6 +152,7 @@ public class BetailFormController {
             "Équin",      // Horse
             "Porcin",     // Pig
             "Volaille",   // Poultry
+            "Poulet",     // Chicken (specific)
             "Canard",     // Duck
             "Oie",        // Goose
             "Lapin",      // Rabbit
@@ -73,6 +162,30 @@ public class BetailFormController {
         );
         sexeField.getItems().addAll("Mâle", "Femelle");
         etatSanteField.getItems().addAll("Excellent", "Bon", "Moyen", "Mauvais");
+    }
+    
+    /**
+     * Initialise le listener pour les changements de type d'animal
+     */
+    private void initializeTypeListener() {
+        typeField.valueProperty().addListener((obs, old, newVal) -> {
+            if (newVal != null && !newVal.isEmpty()) {
+                updateRaceDropdown(newVal);
+            } else {
+                raceField.getItems().clear();
+            }
+        });
+    }
+    
+    /**
+     * Met à jour le dropdown des races selon le type d'animal sélectionné
+     */
+    private void updateRaceDropdown(String animalType) {
+        raceField.getItems().clear();
+        java.util.List<String> races = racesParType.get(animalType);
+        if (races != null) {
+            raceField.getItems().addAll(races);
+        }
     }
 
     /**
@@ -90,8 +203,9 @@ public class BetailFormController {
         this.currentAnimal = animal;
         if (animal != null) {
             typeField.setValue(animal.getType());
+            updateRaceDropdown(animal.getType());
+            raceField.setValue(animal.getRace());
             sexeField.setValue(animal.getSexe());
-            raceField.setText(animal.getRace());
             ageField.getValueFactory().setValue(animal.getAge());
             poidsField.setText(String.valueOf(animal.getPoids()));
             etatSanteField.setValue(animal.getEtat_sante());
@@ -116,13 +230,13 @@ public class BetailFormController {
             return false;
         }
 
-        if (sexeField.getValue() == null || sexeField.getValue().isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Validation", "Veuillez sélectionner un sexe");
+        if (raceField.getValue() == null || raceField.getValue().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Validation", "Veuillez sélectionner une race");
             return false;
         }
 
-        if (raceField.getText() == null || raceField.getText().trim().isEmpty()) {
-            showAlert(Alert.AlertType.WARNING, "Validation", "Veuillez entrer une race");
+        if (sexeField.getValue() == null || sexeField.getValue().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Validation", "Veuillez sélectionner un sexe");
             return false;
         }
 
@@ -166,7 +280,7 @@ public class BetailFormController {
                             currentAnimal.getId_betail(),
                             typeField.getValue(),
                             sexeField.getValue(),
-                            raceField.getText(),
+                            raceField.getValue(),
                             age,
                             poids,
                             etatSanteField.getValue(),
@@ -179,7 +293,7 @@ public class BetailFormController {
                     animal = new Betail(
                             typeField.getValue(),
                             sexeField.getValue(),
-                            raceField.getText(),
+                            raceField.getValue(),
                             age,
                             poids,
                             etatSanteField.getValue(),
