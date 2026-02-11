@@ -2,11 +2,14 @@ package controllers;
 
 import entities.SuiviSante;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.control.*;
 import services.SuiviSanteService;
 
+import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Optional;
 
 /**
  * Contrôleur pour une carte individuelle de SuiviSante
@@ -72,8 +75,26 @@ public class SuiviSanteCardController {
      */
     @FXML
     public void editSuivi() {
-        System.out.println("Édition du suivi : " + suivi.getId_suivi());
-        // À implémenter avec le formulaire
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/suivi_form.fxml"));
+            Node formNode = loader.load();
+            SuiviSanteFormController formController = loader.getController();
+            formController.setSuivi(suivi);
+            formController.setOnSaveCallback(() -> {
+                if (listController != null) {
+                    listController.refreshList();
+                }
+            });
+
+            Dialog<Void> dialog = new Dialog<>();
+            dialog.setTitle("Modifier le Suivi #" + suivi.getId_suivi());
+            dialog.getDialogPane().setContent(formNode);
+            dialog.getDialogPane().getButtonTypes().clear();
+            dialog.showAndWait();
+        } catch (IOException e) {
+            System.err.println("❌ Erreur lors de l'ouverture du formulaire : " + e.getMessage());
+            showError("Impossible d'ouvrir le formulaire d'édition.");
+        }
     }
 
     /**
@@ -81,24 +102,51 @@ public class SuiviSanteCardController {
      */
     @FXML
     public void deleteSuivi() {
-        System.out.println("Suppression du suivi : " + suivi.getId_suivi());
-        new Thread(() -> {
-            try {
-                suiviService.supprimer(suivi.getId_suivi());
-                if (listController != null) {
-                    listController.refreshList();
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Confirmation de suppression");
+        confirmation.setHeaderText("Supprimer le suivi #" + suivi.getId_suivi() + " ?");
+        confirmation.setContentText("Animal: #" + suivi.getId_betail() + "\nDate: " + suivi.getDate_suivi() +
+                "\n\nCette action est irréversible.");
+
+        Optional<ButtonType> result = confirmation.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            new Thread(() -> {
+                try {
+                    suiviService.supprimer(suivi.getId_suivi());
+                    System.out.println("✅ Suivi #" + suivi.getId_suivi() + " supprimé avec succès");
+
+                    if (listController != null) {
+                        listController.refreshList();
+                    }
+
+                    showSuccess("Suivi supprimé avec succès !");
+                } catch (SQLException e) {
+                    System.err.println("❌ Erreur lors de la suppression : " + e.getMessage());
+                    showError("Impossible de supprimer le suivi.\n\n" + e.getMessage());
                 }
-            } catch (SQLException e) {
-                System.err.println("❌ Erreur lors de la suppression : " + e.getMessage());
-            }
-        }).start();
+            }).start();
+        }
     }
 
     /**
-     * Affiche un menu d'options
+     * Affiche un message d'erreur
      */
-    @FXML
-    public void showMenu() {
-        System.out.println("Menu pour le suivi : " + suivi.getId_suivi());
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    /**
+     * Affiche un message de succès
+     */
+    private void showSuccess(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Succès");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

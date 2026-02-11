@@ -40,6 +40,9 @@ public class BetailFormController {
     @FXML
     private Spinner<Integer> parcelleField;
 
+    @FXML
+    private Label formTitle;
+
     private BetailService betailService;
     private Betail currentAnimal;
     private Runnable onSaveCallback;
@@ -52,6 +55,7 @@ public class BetailFormController {
         initializeSpinners();
         initializeComboBoxes();
         initializeTypeListener();
+        setupWeightFieldValidation();
         dateField.setValue(LocalDate.now());
     }
 
@@ -60,84 +64,71 @@ public class BetailFormController {
      */
     private void initializeRacesMap() {
         racesParType = new java.util.HashMap<>();
-        
+
         // Races de Bovin (Cattle)
         racesParType.put("Bovin", java.util.Arrays.asList(
-            "Holstein", "Charolais", "Limousin", "Normande", "Blonde d'Aquitaine",
-            "Hereford", "Simmental", "Montbéliarde", "Prim'Holstein", "Tarentaise"
-        ));
-        
+                "Holstein", "Charolais", "Limousin", "Normande", "Blonde d'Aquitaine",
+                "Hereford", "Simmental", "Montbéliarde", "Prim'Holstein", "Tarentaise"));
+
         // Races d'Ovin (Sheep)
         racesParType.put("Ovin", java.util.Arrays.asList(
-            "Mérinos", "Berrichon", "Île-de-France", "Charollais", "Dorset",
-            "Romney", "Texel", "Lacaune", "Suffolk", "Hampshire"
-        ));
-        
+                "Mérinos", "Berrichon", "Île-de-France", "Charollais", "Dorset",
+                "Romney", "Texel", "Lacaune", "Suffolk", "Hampshire"));
+
         // Races de Caprin (Goat)
         racesParType.put("Caprin", java.util.Arrays.asList(
-            "Alpine", "Saanen", "Toggenbourgienne", "Corse", "Pyrénéenne",
-            "Rove", "Angora", "Chamoisée", "Boer", "Valais"
-        ));
-        
+                "Alpine", "Saanen", "Toggenbourgienne", "Corse", "Pyrénéenne",
+                "Rove", "Angora", "Chamoisée", "Boer", "Valais"));
+
         // Races d'Équin (Horse)
         racesParType.put("Équin", java.util.Arrays.asList(
-            "Pur-sang", "Arabe", "Quarter Horse", "Appaloosa", "Frison",
-            "Percheron", "Comtois", "Breton", "Anglo-arabe", "Haflinger"
-        ));
-        
+                "Pur-sang", "Arabe", "Quarter Horse", "Appaloosa", "Frison",
+                "Percheron", "Comtois", "Breton", "Anglo-arabe", "Haflinger"));
+
         // Races de Porcin (Pig)
         racesParType.put("Porcin", java.util.Arrays.asList(
-            "Duroc", "Landrace", "Large Black", "Large White", "Gascon",
-            "Basque", "Schwäbisch-Hällisches", "Mangalitsa", "Tamworth", "Mulefoot"
-        ));
-        
+                "Duroc", "Landrace", "Large Black", "Large White", "Gascon",
+                "Basque", "Schwäbisch-Hällisches", "Mangalitsa", "Tamworth", "Mulefoot"));
+
         // Races de Volaille (Poultry/Chicken)
         racesParType.put("Volaille", java.util.Arrays.asList(
-            "Leghorn", "Rhode Island Red", "Wyandotte", "Orpington", "Cochinchinoise",
-            "Brahma", "Sussex", "Australorp", "Welsummer", "Faverolles"
-        ));
-        
+                "Leghorn", "Rhode Island Red", "Wyandotte", "Orpington", "Cochinchinoise",
+                "Brahma", "Sussex", "Australorp", "Welsummer", "Faverolles"));
+
         // Races de Poulet (Chicken)
         racesParType.put("Poulet", java.util.Arrays.asList(
-            "Leghorn", "Rhode Island Red", "Wyandotte", "Orpington", "Cochinchinoise",
-            "Brahma", "Sussex", "Australorp", "Welsummer", "Faverolles"
-        ));
-        
+                "Leghorn", "Rhode Island Red", "Wyandotte", "Orpington", "Cochinchinoise",
+                "Brahma", "Sussex", "Australorp", "Welsummer", "Faverolles"));
+
         // Races de Canard (Duck)
         racesParType.put("Canard", java.util.Arrays.asList(
-            "Pékin", "Khaki Campbell", "Cayuga", "Muscovy", "Call",
-            "Rouen", "Runner Indien", "Aylesbury", "Crested", "Sarcelle"
-        ));
-        
+                "Pékin", "Khaki Campbell", "Cayuga", "Muscovy", "Call",
+                "Rouen", "Runner Indien", "Aylesbury", "Crested", "Sarcelle"));
+
         // Races d'Oie (Goose)
         racesParType.put("Oie", java.util.Arrays.asList(
-            "Toulouse", "Émyde", "Toulouse grise", "Sebastopol", "Pilgrim",
-            "Oie de Guinée", "Oie cendrée", "Oie des neiges", "Oie du Canada", "Oie d'Égypte"
-        ));
-        
+                "Toulouse", "Émyde", "Toulouse grise", "Sebastopol", "Pilgrim",
+                "Oie de Guinée", "Oie cendrée", "Oie des neiges", "Oie du Canada", "Oie d'Égypte"));
+
         // Races de Lapin (Rabbit)
         racesParType.put("Lapin", java.util.Arrays.asList(
-            "Géant des Flandres", "Fauve de Bourgogne", "Blanc de Hotot", "Chinchilla", "Angora",
-            "Rex", "Tampon", "Bélier français", "Argent", "Papillon"
-        ));
-        
+                "Géant des Flandres", "Fauve de Bourgogne", "Blanc de Hotot", "Chinchilla", "Angora",
+                "Rex", "Tampon", "Bélier français", "Argent", "Papillon"));
+
         // Races d'Alpaca
         racesParType.put("Alpaca", java.util.Arrays.asList(
-            "Huacaya", "Suri", "Blanc", "Noir", "Fauve",
-            "Gris", "Marron", "Bicolore", "Tricolore", "Appaloosa"
-        ));
-        
+                "Huacaya", "Suri", "Blanc", "Noir", "Fauve",
+                "Gris", "Marron", "Bicolore", "Tricolore", "Appaloosa"));
+
         // Races de Mouton (Ram)
         racesParType.put("Mouton", java.util.Arrays.asList(
-            "Mérinos", "Dorper", "Kathadin", "Suffolk", "Hampshire",
-            "Cheviot", "Cheviot Écossais", "Corriedale", "Targhee", "Polypay"
-        ));
-        
+                "Mérinos", "Dorper", "Kathadin", "Suffolk", "Hampshire",
+                "Cheviot", "Cheviot Écossais", "Corriedale", "Targhee", "Polypay"));
+
         // Races d'Âne (Donkey)
         racesParType.put("Âne", java.util.Arrays.asList(
-            "Baudet du Poitou", "Âne gris", "Âne blanc", "Âne noir", "Somali",
-            "Catalagnette", "Normand", "Bourguignon", "Aubernois", "Âne miniature"
-        ));
+                "Baudet du Poitou", "Âne gris", "Âne blanc", "Âne noir", "Somali",
+                "Catalagnette", "Normand", "Bourguignon", "Aubernois", "Âne miniature"));
     }
 
     /**
@@ -146,24 +137,24 @@ public class BetailFormController {
     private void initializeComboBoxes() {
         // Types d'animaux agricoles (Troupeaux)
         typeField.getItems().addAll(
-            "Bovin",      // Cattle
-            "Ovin",       // Sheep
-            "Caprin",     // Goat
-            "Équin",      // Horse
-            "Porcin",     // Pig
-            "Volaille",   // Poultry
-            "Poulet",     // Chicken (specific)
-            "Canard",     // Duck
-            "Oie",        // Goose
-            "Lapin",      // Rabbit
-            "Alpaca",     // Alpaca
-            "Mouton",     // Ram
-            "Âne"         // Donkey
+                "Bovin", // Cattle
+                "Ovin", // Sheep
+                "Caprin", // Goat
+                "Équin", // Horse
+                "Porcin", // Pig
+                "Volaille", // Poultry
+                "Poulet", // Chicken (specific)
+                "Canard", // Duck
+                "Oie", // Goose
+                "Lapin", // Rabbit
+                "Alpaca", // Alpaca
+                "Mouton", // Ram
+                "Âne" // Donkey
         );
         sexeField.getItems().addAll("Mâle", "Femelle");
         etatSanteField.getItems().addAll("Excellent", "Bon", "Moyen", "Mauvais");
     }
-    
+
     /**
      * Initialise le listener pour les changements de type d'animal
      */
@@ -176,7 +167,7 @@ public class BetailFormController {
             }
         });
     }
-    
+
     /**
      * Met à jour le dropdown des races selon le type d'animal sélectionné
      */
@@ -197,11 +188,31 @@ public class BetailFormController {
     }
 
     /**
+     * Configure la validation du champ poids pour accepter uniquement des nombres
+     * positifs
+     */
+    private void setupWeightFieldValidation() {
+        // Filtre pour accepter uniquement les chiffres et un point décimal
+        poidsField.setTextFormatter(new TextFormatter<>(change -> {
+            String newText = change.getControlNewText();
+            if (newText.isEmpty()) {
+                return change;
+            }
+            // Accepter uniquement les chiffres et un seul point décimal
+            if (newText.matches("\\d*\\.?\\d*")) {
+                return change;
+            }
+            return null; // Rejeter le changement
+        }));
+    }
+
+    /**
      * Définit l'animal à éditer (null pour un nouvel animal)
      */
     public void setAnimal(Betail animal) {
         this.currentAnimal = animal;
         if (animal != null) {
+            formTitle.setText("🐄 Modifier Animal");
             typeField.setValue(animal.getType());
             updateRaceDropdown(animal.getType());
             raceField.setValue(animal.getRace());
@@ -240,10 +251,20 @@ public class BetailFormController {
             return false;
         }
 
+        // Validation du poids
+        if (poidsField.getText() == null || poidsField.getText().trim().isEmpty()) {
+            showAlert(Alert.AlertType.WARNING, "Validation", "Veuillez entrer le poids");
+            return false;
+        }
+
         try {
-            Double.parseDouble(poidsField.getText());
+            double poids = Double.parseDouble(poidsField.getText());
+            if (poids <= 0) {
+                showAlert(Alert.AlertType.WARNING, "Validation", "Le poids doit être supérieur à 0");
+                return false;
+            }
         } catch (NumberFormatException e) {
-            showAlert(Alert.AlertType.WARNING, "Validation", "Le poids doit être un nombre");
+            showAlert(Alert.AlertType.WARNING, "Validation", "Le poids doit être un nombre valide");
             return false;
         }
 
@@ -265,7 +286,8 @@ public class BetailFormController {
      */
     @FXML
     public void save() {
-        if (!validateForm()) return;
+        if (!validateForm())
+            return;
 
         new Thread(() -> {
             try {
@@ -285,8 +307,7 @@ public class BetailFormController {
                             poids,
                             etatSanteField.getValue(),
                             dateField.getValue(),
-                            parcelle
-                    );
+                            parcelle);
                     betailService.modifier(animal);
                 } else {
                     // Création
@@ -298,8 +319,7 @@ public class BetailFormController {
                             poids,
                             etatSanteField.getValue(),
                             dateField.getValue(),
-                            parcelle
-                    );
+                            parcelle);
                     betailService.ajouter(animal);
                 }
 

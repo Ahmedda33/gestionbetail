@@ -39,6 +39,9 @@ public class SuiviSanteFormController {
     @FXML
     private TextArea observationsField;
 
+    @FXML
+    private Label formTitle;
+
     private SuiviSanteService suiviService;
     private BetailService betailService;
     private SuiviSante currentSuivi;
@@ -63,14 +66,14 @@ public class SuiviSanteFormController {
         new Thread(() -> {
             try {
                 allAnimaux = betailService.afficher();
-                
+
                 // Grouper les animaux par type
                 animalsByType.clear();
                 for (Betail a : allAnimaux) {
                     String type = a.getType();
                     animalsByType.computeIfAbsent(type, k -> new java.util.ArrayList<>()).add(a);
                 }
-                
+
                 // Ajouter les types de troupeaux dans le ComboBox
                 Platform.runLater(() -> {
                     troupeauField.getItems().clear();
@@ -109,6 +112,7 @@ public class SuiviSanteFormController {
     public void setSuivi(SuiviSante suivi) {
         this.currentSuivi = suivi;
         if (suivi != null) {
+            formTitle.setText("🏥 Modifier Suivi de Santé");
             animalField.setValue(suivi.getId_betail() + "");
             dateField.setValue(suivi.getDate_suivi());
             diagnosticField.setText(suivi.getDiagnostic());
@@ -152,7 +156,8 @@ public class SuiviSanteFormController {
      */
     @FXML
     public void save() {
-        if (!validateForm()) return;
+        if (!validateForm())
+            return;
 
         new Thread(() -> {
             try {
@@ -171,8 +176,7 @@ public class SuiviSanteFormController {
                             traitementField.getText(),
                             veterinarieField.getText(),
                             observationsField.getText(),
-                            animalId
-                    );
+                            animalId);
                     suiviService.modifier(suivi);
                 } else {
                     // Création
@@ -182,8 +186,7 @@ public class SuiviSanteFormController {
                             traitementField.getText(),
                             veterinarieField.getText(),
                             observationsField.getText(),
-                            animalId
-                    );
+                            animalId);
                     suiviService.ajouter(suivi);
                 }
 

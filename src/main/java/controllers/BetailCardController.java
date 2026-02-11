@@ -2,18 +2,19 @@ package controllers;
 
 import entities.Betail;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.MenuButton;
-import javafx.scene.control.MenuItem;
-import javafx.scene.input.MouseEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.control.*;
 import services.BetailService;
 
+import java.io.IOException;
 import java.sql.SQLException;
+import java.util.Optional;
 
 /**
- * Contrôleur pour une carte individuelle de Betail
- * Affiche les détails d'un animal et gère les actions (édition, suppression, santé)
+ * Contrôleur pour une carte d'animal individuelle
+ * Gère l'affichage des informations et les actions (éditer, supprimer, voir
+ * santé)
  */
 public class BetailCardController {
 
@@ -48,45 +49,62 @@ public class BetailCardController {
     private Button healthBtn;
 
     private Betail animal;
-    private BetailListController listController;
+    private BetailListController parentController;
     private BetailService betailService;
 
-    @FXML
-    public void initialize() {
+    public BetailCardController() {
         betailService = new BetailService();
     }
 
     /**
-     * Initialise la carte avec les données d'un animal
+     * Initialise la carte avec les données de l'animal
+     * 
+     * @param animal           L'animal à afficher
+     * @param parentController Le contrôleur parent pour rafraîchir la liste
      */
-    public void setData(Betail animal, BetailListController listController) {
+    public void setData(Betail animal, BetailListController parentController) {
         this.animal = animal;
-        this.listController = listController;
+        this.parentController = parentController;
+        displayAnimalData();
+    }
 
-        // Afficher les détails
+    /**
+     * Affiche les données de l'animal dans la carte
+     */
+    private void displayAnimalData() {
         animalType.setText(animal.getType() + " #" + animal.getId_betail());
         animalSexe.setText(animal.getSexe());
         animalRace.setText(animal.getRace());
         animalAge.setText(animal.getAge() + " ans");
-        animalPoids.setText(String.format("%.1f kg", animal.getPoids()));
+        animalPoids.setText(animal.getPoids() + " kg");
         animalEtat.setText(animal.getEtat_sante());
         animalParcelle.setText("Parcelle " + animal.getParcelle_id());
 
-        // Personnaliser la couleur en fonction de l'état de santé
-        String etatSante = animal.getEtat_sante();
-        switch (etatSante) {
-            case "Excellent":
-                animalEtat.setStyle("-fx-text-fill: #27ae60; -fx-font-weight: bold;");
+        // Couleur selon l'état de santé
+        switch (animal.getEtat_sante().toLowerCase()) {
+            case "bon":
+            case "excellent":
+                animalEtat.setStyle("-fx-font-size: 11; -fx-text-fill: #27ae60; -fx-font-weight: bold;");
                 break;
-            case "Bon":
-                animalEtat.setStyle("-fx-text-fill: #2ecc71; -fx-font-weight: bold;");
+            case "moyen":
+            case "acceptable":
+                animalEtat.setStyle("-fx-font-size: 11; -fx-text-fill: #f39c12; -fx-font-weight: bold;");
                 break;
-            case "Moyen":
-                animalEtat.setStyle("-fx-text-fill: #f39c12; -fx-font-weight: bold;");
+            case "mauvais":
+            case "critique":
+                animalEtat.setStyle("-fx-font-size: 11; -fx-text-fill: #e74c3c; -fx-font-weight: bold;");
                 break;
-            case "Mauvais":
-                animalEtat.setStyle("-fx-text-fill: #e74c3c; -fx-font-weight: bold;");
-                break;
+            default:
+                animalEtat.setStyle("-fx-font-size: 11; -fx-text-fill: #7f8c8d; -fx-font-weight: bold;");
+        }
+
+        // Couleur du sexe
+        if (animal.getSexe().equalsIgnoreCase("Mâle")) {
+            animalSexe.setStyle(
+                    "-fx-font-size: 12; -fx-padding: 4 8; -fx-background-color: #3498db; -fx-text-fill: white; -fx-border-radius: 4;");
+        } else {
+            animalSexe.setStyle(
+                    "-fx-font-size: 12; -fx-padding: 4 8; -fx-background-color: #e91e63; -fx-text-fill: white; -fx-border-radius: 4;");
         }
     }
 
@@ -94,43 +112,112 @@ public class BetailCardController {
      * Édite l'animal
      */
     @FXML
-    public void editAnimal() {
-        System.out.println("Édition de l'animal : " + animal.getId_betail());
-        // À implémenter avec le formulaire
+    private void editAnimal() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/betail_form.fxml"));
+            Node formNode = loader.load();
+            BetailFormController formController = loader.getController();
+            formController.setAnimal(animal);
+            formController.setOnSaveCallback(() -> {
+                if (parentController != null) {
+                    parentController.refreshList();
+                }
+            });
+
+            Dialog<Void> dialog = new Dialog<>();
+            dialog.setTitle("Modifier l'Animal #" + animal.getId_betail());
+            dialog.getDialogPane().setContent(formNode);
+            dialog.getDialogPane().getButtonTypes().clear();
+            dialog.showAndWait();
+        } catch (IOException e) {
+            System.err.println("❌ Erreur lors de l'ouverture du formulaire : " + e.getMessage());
+            showError("Impossible d'ouvrir le formulaire d'édition.");
+        }
     }
 
     /**
-     * Supprime l'animal
+     * Supprime l'animal après confirmation
      */
     @FXML
-    public void deleteAnimal() {
-        System.out.println("Suppression de l'animal : " + animal.getId_betail());
-        new Thread(() -> {
+    private void deleteAnimal() {
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmation.setTitle("Confirmation de suppression");
+        confirmation.setHeaderText("Supprimer l'animal #" + animal.getId_betail() + " ?");
+        confirmation.setContentText("Type: " + animal.getType() + "\nRace: " + animal.getRace() +
+                "\n\nCette action est irréversible.");
+
+        Optional<ButtonType> result = confirmation.showAndWait();
+        if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
                 betailService.supprimer(animal.getId_betail());
-                if (listController != null) {
-                    listController.refreshList();
+                System.out.println("✅ Animal #" + animal.getId_betail() + " supprimé avec succès");
+
+                if (parentController != null) {
+                    parentController.refreshList();
                 }
+
+                showSuccess("Animal supprimé avec succès !");
             } catch (SQLException e) {
                 System.err.println("❌ Erreur lors de la suppression : " + e.getMessage());
+                showError("Impossible de supprimer l'animal.\n\n" + e.getMessage());
             }
-        }).start();
+        }
     }
 
     /**
-     * Affiche l'historique de santé de l'animal
+     * Affiche le suivi de santé de l'animal
      */
     @FXML
-    public void viewHealth() {
-        System.out.println("Affichage de la santé de l'animal : " + animal.getId_betail());
-        // À implémenter avec la vue de suivi
+    private void viewHealth() {
+        // TODO: Implémenter la vue du suivi de santé
+        Alert info = new Alert(Alert.AlertType.INFORMATION);
+        info.setTitle("Suivi de Santé");
+        info.setHeaderText("Suivi de santé pour " + animal.getType() + " #" + animal.getId_betail());
+        info.setContentText("Fonctionnalité en cours de développement...");
+        info.showAndWait();
     }
 
     /**
-     * Affiche un menu d'options
+     * Affiche le menu contextuel
      */
     @FXML
-    public void showMenu() {
-        System.out.println("Menu pour l'animal : " + animal.getId_betail());
+    private void showMenu() {
+        ContextMenu menu = new ContextMenu();
+
+        MenuItem editItem = new MenuItem("✏️ Éditer");
+        editItem.setOnAction(e -> editAnimal());
+
+        MenuItem deleteItem = new MenuItem("🗑️ Supprimer");
+        deleteItem.setOnAction(e -> deleteAnimal());
+
+        MenuItem healthItem = new MenuItem("🏥 Voir Santé");
+        healthItem.setOnAction(e -> viewHealth());
+
+        menu.getItems().addAll(editItem, deleteItem, new SeparatorMenuItem(), healthItem);
+        menu.show(editBtn.getScene().getWindow(),
+                editBtn.localToScreen(editBtn.getBoundsInLocal()).getMinX(),
+                editBtn.localToScreen(editBtn.getBoundsInLocal()).getMaxY());
+    }
+
+    /**
+     * Affiche un message d'erreur
+     */
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle("Erreur");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    /**
+     * Affiche un message de succès
+     */
+    private void showSuccess(String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Succès");
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

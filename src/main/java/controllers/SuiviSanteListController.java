@@ -60,7 +60,8 @@ public class SuiviSanteListController {
                 System.err.println("❌ Erreur lors du chargement des suivis : " + e.getMessage());
                 Platform.runLater(() -> {
                     listContainer.getChildren().clear();
-                    Label error = new Label("⚠️ Impossible de charger les suivis.\n\nVérifiez que MySQL est en cours d'exécution.");
+                    Label error = new Label(
+                            "⚠️ Impossible de charger les suivis.\n\nVérifiez que MySQL est en cours d'exécution.");
                     error.setStyle("-fx-font-size: 14; -fx-text-fill: #e74c3c; -fx-wrap-text: true;");
                     listContainer.getChildren().add(error);
                 });
@@ -100,7 +101,8 @@ public class SuiviSanteListController {
      * Applique les filtres et la recherche
      */
     private void applyFilters() {
-        if (allSuivis == null) return;
+        if (allSuivis == null)
+            return;
 
         String searchText = searchField.getText().toLowerCase();
 

@@ -1,6 +1,5 @@
 package controllers;
 
-import dao.BetailDao;
 import entities.Betail;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
@@ -47,21 +46,20 @@ public class BetailListController {
      */
     private void initializeFilters() {
         filterType.getItems().addAll(
-            "Tous",
-            "Bovin",
-            "Ovin",
-            "Caprin",
-            "Équin",
-            "Porcin",
-            "Volaille",
-            "Poulet",
-            "Canard",
-            "Oie",
-            "Lapin",
-            "Alpaca",
-            "Mouton",
-            "Âne"
-        );
+                "Tous",
+                "Bovin",
+                "Ovin",
+                "Caprin",
+                "Équin",
+                "Porcin",
+                "Volaille",
+                "Poulet",
+                "Canard",
+                "Oie",
+                "Lapin",
+                "Alpaca",
+                "Mouton",
+                "Âne");
         filterType.setValue("Tous");
 
         // Listener pour les changements de filtre
@@ -83,7 +81,8 @@ public class BetailListController {
                 System.err.println("❌ Erreur lors du chargement des animaux : " + e.getMessage());
                 Platform.runLater(() -> {
                     cardContainer.getChildren().clear();
-                    Label error = new Label("⚠️ Impossible de charger les animaux.\n\nVérifiez que MySQL est en cours d'exécution.");
+                    Label error = new Label(
+                            "⚠️ Impossible de charger les animaux.\n\nVérifiez que MySQL est en cours d'exécution.");
                     error.setStyle("-fx-font-size: 14; -fx-text-fill: #e74c3c; -fx-wrap-text: true;");
                     cardContainer.getChildren().add(error);
                 });
@@ -123,7 +122,8 @@ public class BetailListController {
      * Applique les filtres et la recherche
      */
     private void applyFilters() {
-        if (allAnimaux == null) return;
+        if (allAnimaux == null)
+            return;
 
         String searchText = searchField.getText().toLowerCase();
         String typeFilter = filterType.getValue();
