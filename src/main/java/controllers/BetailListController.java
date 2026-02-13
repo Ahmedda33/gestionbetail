@@ -10,6 +10,7 @@ import javafx.scene.layout.FlowPane;
 import javafx.stage.FileChooser;
 import services.BetailService;
 import services.CsvImportService;
+import utils.DialogUtils;
 import utils.MyDataBase;
 import utils.UserSession;
 import java.sql.*;
@@ -20,6 +21,7 @@ import java.io.File;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Contrôleur pour l'affichage de la liste des animaux en format cartes
@@ -358,27 +360,25 @@ public class BetailListController {
             return;
         }
 
-        Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-        confirm.setTitle("Confirmation");
-        confirm.setHeaderText("Supprimer " + selectedAnimalIds.size() + " animal(aux) ?");
-        confirm.setContentText("Cette action est irréversible.");
+        Optional<ButtonType> result = DialogUtils.showConfirmation(
+                "Confirmation",
+                "Supprimer " + selectedAnimalIds.size() + " animal(aux) ?",
+                "Cette action est irréversible.");
 
-        confirm.showAndWait().ifPresent(response -> {
-            if (response == ButtonType.OK) {
-                try {
-                    for (Integer id : selectedAnimalIds) {
-                        betailService.supprimer(id);
-                        System.out.println("✅ Supprimé ID: " + id);
-                    }
-                    selectedAnimalIds.clear();
-                    refreshList();
-                    showSuccess("Animaux supprimés avec succès");
-                } catch (SQLException e) {
-                    System.err.println("❌ Erreur suppression bulk: " + e.getMessage());
-                    showError("Erreur lors de la suppression: " + e.getMessage());
+        if (result.isPresent() && result.get() == ButtonType.OK) {
+            try {
+                for (Integer id : selectedAnimalIds) {
+                    betailService.supprimer(id);
+                    System.out.println("✅ Supprimé ID: " + id);
                 }
+                selectedAnimalIds.clear();
+                refreshList();
+                showSuccess("Animaux supprimés avec succès");
+            } catch (SQLException e) {
+                System.err.println("❌ Erreur suppression bulk: " + e.getMessage());
+                showError("Erreur lors de la suppression: " + e.getMessage());
             }
-        });
+        }
     }
 
     /**
@@ -412,37 +412,35 @@ public class BetailListController {
             }
 
             // Confirmation
-            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
-            confirm.setTitle("Confirmation d'import");
-            confirm.setHeaderText("Importer " + importedAnimals.size() + " animal(aux) ?");
-            confirm.setContentText("Les animaux seront ajoutés à la base de données.");
+            Optional<ButtonType> result = DialogUtils.showConfirmation(
+                    "Confirmation d'import",
+                    "Importer " + importedAnimals.size() + " animal(aux) ?",
+                    "Les animaux seront ajoutés à la base de données.");
 
-            confirm.showAndWait().ifPresent(response -> {
-                if (response == ButtonType.OK) {
-                    int successCount = 0;
-                    int errorCount = 0;
-                    StringBuilder errorDetail = new StringBuilder();
+            if (result.isPresent() && result.get() == ButtonType.OK) {
+                int successCount = 0;
+                int errorCount = 0;
+                StringBuilder errorDetail = new StringBuilder();
 
-                    for (Betail animal : importedAnimals) {
-                        try {
-                            betailService.ajouter(animal);
-                            successCount++;
-                        } catch (SQLException e) {
-                            errorCount++;
-                            errorDetail.append("- ").append(animal.getType()).append(": ").append(e.getMessage())
-                                    .append("\n");
-                            System.err.println("❌ Erreur import animal: " + e.getMessage());
-                        }
-                    }
-                    refreshList();
-                    if (errorCount > 0) {
-                        showError(successCount + " animal(aux) importé(s).\n\n" + errorCount + " erreur(s):\n"
-                                + errorDetail.toString());
-                    } else {
-                        showSuccess(successCount + " animal(aux) importé(s) avec succès");
+                for (Betail animal : importedAnimals) {
+                    try {
+                        betailService.ajouter(animal);
+                        successCount++;
+                    } catch (SQLException e) {
+                        errorCount++;
+                        errorDetail.append("- ").append(animal.getType()).append(": ").append(e.getMessage())
+                                .append("\n");
+                        System.err.println("❌ Erreur import animal: " + e.getMessage());
                     }
                 }
-            });
+                refreshList();
+                if (errorCount > 0) {
+                    showError(successCount + " animal(aux) importé(s).\n\n" + errorCount + " erreur(s):\n"
+                            + errorDetail.toString());
+                } else {
+                    showSuccess(successCount + " animal(aux) importé(s) avec succès");
+                }
+            }
         } catch (IOException e) {
             showError("Erreur de lecture du fichier: " + e.getMessage());
         } catch (Exception e) {
@@ -526,26 +524,14 @@ public class BetailListController {
     // ========== Helper Methods ==========
 
     private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Erreur");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        DialogUtils.showError(message);
     }
 
     private void showWarning(String message) {
-        Alert alert = new Alert(Alert.AlertType.WARNING);
-        alert.setTitle("Attention");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        DialogUtils.showWarning(message);
     }
 
     private void showSuccess(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Succès");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        DialogUtils.showSuccess(message);
     }
 }

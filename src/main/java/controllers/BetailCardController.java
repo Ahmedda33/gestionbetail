@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import services.BetailService;
+import utils.DialogUtils;
 import utils.UserSession;
 
 import java.io.IOException;
@@ -207,13 +208,11 @@ public class BetailCardController {
      */
     @FXML
     private void deleteAnimal() {
-        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmation.setTitle("Confirmation de suppression");
-        confirmation.setHeaderText("Supprimer l'animal #" + animal.getId_betail() + " ?");
-        confirmation.setContentText("Type: " + animal.getType() + "\nRace: " + animal.getRace() +
-                "\n\nCette action est irréversible.");
+        Optional<ButtonType> result = DialogUtils.showConfirmation(
+                "Confirmation de suppression",
+                "Supprimer l'animal #" + animal.getId_betail() + " ?",
+                "Type: " + animal.getType() + "\nRace: " + animal.getRace() + "\n\nCette action est irréversible.");
 
-        Optional<ButtonType> result = confirmation.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             try {
                 betailService.supprimer(animal.getId_betail());
@@ -401,22 +400,14 @@ public class BetailCardController {
      * Affiche un message d'erreur
      */
     private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Erreur");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        DialogUtils.showError(message);
     }
 
     /**
      * Affiche un message de succès
      */
     private void showSuccess(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Succès");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        DialogUtils.showSuccess(message);
     }
 
     /**

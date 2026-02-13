@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.*;
 import services.SuiviSanteService;
+import utils.DialogUtils;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -124,13 +125,12 @@ public class SuiviSanteCardController {
      */
     @FXML
     public void deleteSuivi() {
-        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION);
-        confirmation.setTitle("Confirmation de suppression");
-        confirmation.setHeaderText("Supprimer le suivi #" + suivi.getId_suivi() + " ?");
-        confirmation.setContentText("Animal: #" + suivi.getId_betail() + "\nDate: " + suivi.getDate_suivi() +
-                "\n\nCette action est irréversible.");
+        Optional<ButtonType> result = DialogUtils.showConfirmation(
+                "Confirmation de suppression",
+                "Supprimer le suivi #" + suivi.getId_suivi() + " ?",
+                "Animal: #" + suivi.getId_betail() + "\nDate: " + suivi.getDate_suivi()
+                        + "\n\nCette action est irréversible.");
 
-        Optional<ButtonType> result = confirmation.showAndWait();
         if (result.isPresent() && result.get() == ButtonType.OK) {
             new Thread(() -> {
                 try {
@@ -154,21 +154,13 @@ public class SuiviSanteCardController {
      * Affiche un message d'erreur
      */
     private void showError(String message) {
-        Alert alert = new Alert(Alert.AlertType.ERROR);
-        alert.setTitle("Erreur");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        DialogUtils.showError(message);
     }
 
     /**
      * Affiche un message de succès
      */
     private void showSuccess(String message) {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Succès");
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        DialogUtils.showSuccess(message);
     }
 }

@@ -8,6 +8,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import services.BetailService;
 import services.SuiviSanteService;
+import utils.DialogUtils;
 import utils.UserSession;
 
 import java.sql.SQLException;
@@ -72,8 +73,8 @@ public class SuiviSanteFormController {
     private void applyRoleRestrictions() {
         UserSession session = UserSession.getInstance();
 
-        if (!session.isAdmin()) {
-            // Disable all form fields for normal users (read-only mode)
+        if (session.isAdmin()) {
+            // Disable all form fields for admin users (read-only mode)
             troupeauField.setDisable(true);
             animalField.setDisable(true);
             dateField.setDisable(true);
@@ -82,7 +83,7 @@ public class SuiviSanteFormController {
             veterinarieField.setDisable(true);
             observationsField.setDisable(true);
 
-            // Hide save button for normal users
+            // Hide save button for admin users
             if (saveButton != null) {
                 saveButton.setVisible(false);
                 saveButton.setManaged(false);
@@ -93,7 +94,7 @@ public class SuiviSanteFormController {
                 formTitle.setText("🔒 Consulter Suivi (Lecture seule)");
             }
 
-            System.out.println("🔒 Mode Lecture Seule - Formulaire suivi désactivé pour utilisateur normal");
+            System.out.println("🔒 Mode Lecture Seule - Formulaire suivi désactivé pour administrateur");
         }
     }
 
@@ -271,11 +272,12 @@ public class SuiviSanteFormController {
 
                 Platform.runLater(() -> {
                     closeForm();
-                    showAlert(Alert.AlertType.INFORMATION, "Succès", "Suivi enregistré avec succès");
+                    DialogUtils.showSuccess(
+                            currentSuivi != null ? "Suivi modifié avec succès ✅" : "Suivi ajouté avec succès ✅");
                 });
             } catch (SQLException e) {
                 Platform.runLater(() -> {
-                    showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'enregistrement : " + e.getMessage());
+                    DialogUtils.showError("Erreur lors de l'enregistrement : " + e.getMessage());
                 });
             }
         }).start();
@@ -300,13 +302,15 @@ public class SuiviSanteFormController {
     }
 
     /**
-     * Affiche une alerte
+     * Affiche une alerte stylisée pour la validation (control saisie)
      */
     private void showAlert(Alert.AlertType type, String title, String message) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        if (type == Alert.AlertType.WARNING) {
+            DialogUtils.showWarning(message);
+        } else if (type == Alert.AlertType.ERROR) {
+            DialogUtils.showError(message);
+        } else {
+            DialogUtils.showSuccess(message);
+        }
     }
 }

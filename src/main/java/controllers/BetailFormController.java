@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
 import services.BetailService;
+import utils.DialogUtils;
 import utils.MyDataBase;
 import utils.UserSession;
 
@@ -81,8 +82,8 @@ public class BetailFormController {
     private void applyRoleRestrictions() {
         UserSession session = UserSession.getInstance();
 
-        if (!session.isAdmin()) {
-            // Disable all form fields for normal users (read-only mode)
+        if (session.isAdmin()) {
+            // Disable all form fields for admin users (read-only mode)
             typeField.setDisable(true);
             raceField.setDisable(true);
             sexeField.setDisable(true);
@@ -92,7 +93,7 @@ public class BetailFormController {
             dateField.setDisable(true);
             parcelleField.setDisable(true);
 
-            // Hide save button for normal users
+            // Hide save button for admin users
             if (saveButton != null) {
                 saveButton.setVisible(false);
                 saveButton.setManaged(false);
@@ -103,7 +104,7 @@ public class BetailFormController {
                 formTitle.setText("Consulter Animal (Lecture seule)");
             }
 
-            System.out.println("🔒 Mode Lecture Seule - Formulaire désactivé pour utilisateur normal");
+            System.out.println("🔒 Mode Lecture Seule - Formulaire désactivé pour administrateur");
         }
     }
 
@@ -584,11 +585,12 @@ public class BetailFormController {
 
                 Platform.runLater(() -> {
                     closeForm();
-                    showAlert(Alert.AlertType.INFORMATION, "Succès", "Animal enregistré avec succès");
+                    DialogUtils.showSuccess(
+                            currentAnimal != null ? "Animal modifié avec succès ✅" : "Animal ajouté avec succès ✅");
                 });
             } catch (SQLException e) {
                 Platform.runLater(() -> {
-                    showAlert(Alert.AlertType.ERROR, "Erreur", "Erreur lors de l'enregistrement : " + e.getMessage());
+                    DialogUtils.showError("Erreur lors de l'enregistrement : " + e.getMessage());
                 });
             }
         }).start();
@@ -613,14 +615,16 @@ public class BetailFormController {
     }
 
     /**
-     * Affiche une alerte
+     * Affiche une alerte stylisée pour la validation (control saisie)
      */
     private void showAlert(Alert.AlertType type, String title, String message) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
-        alert.showAndWait();
+        if (type == Alert.AlertType.WARNING) {
+            DialogUtils.showWarning(message);
+        } else if (type == Alert.AlertType.ERROR) {
+            DialogUtils.showError(message);
+        } else {
+            DialogUtils.showSuccess(message);
+        }
     }
 
     /**
