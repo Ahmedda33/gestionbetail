@@ -3,6 +3,7 @@ package controllers;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
@@ -57,9 +58,25 @@ public class MainController {
     private HBox equipmentMenuItem;
 
     @FXML
+    private Button themeToggle;
+
+    @FXML
+    private VBox sidebar;
+
+    @FXML
+    private VBox logoSection;
+
+    @FXML
+    private VBox footerSection;
+
+    private boolean isDarkMode = false;
+
+    @FXML
     public void initialize() {
         // Dashboard est affiché par défaut
         setActiveMenuItem(dashboardMenuItem);
+        // Charger le thème sauvegardé
+        loadThemePreference();
     }
 
     /**
@@ -209,5 +226,128 @@ public class MainController {
 
         // Activer l'item sélectionné
         activeItem.setStyle(activeStyle);
+    }
+
+    /**
+     * Bascule entre le mode clair et le mode sombre
+     */
+    @FXML
+    public void toggleTheme() {
+        isDarkMode = !isDarkMode;
+        applyTheme();
+        saveThemePreference();
+    }
+
+    /**
+     * Applique le thème actuel à l'application
+     */
+    private void applyTheme() {
+        javafx.scene.Scene scene = mainContent.getScene();
+        if (scene != null) {
+            scene.getStylesheets().clear();
+            if (isDarkMode) {
+                scene.getStylesheets().add(getClass().getResource("/css/styles-dark.css").toExternalForm());
+                themeToggle.setText("☾ Mode Sombre");
+                // Sidebar dark mode
+                updateSidebarForDarkMode(true);
+                updateSidebarColors(true);
+            } else {
+                scene.getStylesheets().add(getClass().getResource("/css/styles.css").toExternalForm());
+                themeToggle.setText("☀ Mode Clair");
+                // Sidebar light mode (green)
+                updateSidebarForDarkMode(false);
+                updateSidebarColors(false);
+            }
+        }
+    }
+
+    /**
+     * Met à jour les couleurs de la sidebar selon le thème
+     */
+    private void updateSidebarForDarkMode(boolean dark) {
+        String defaultStyle = dark
+                ? "-fx-padding: 12 15; -fx-spacing: 10; -fx-cursor: hand; -fx-alignment: center-left;"
+                : "-fx-padding: 12 15; -fx-spacing: 10; -fx-cursor: hand; -fx-alignment: center-left;";
+        String activeStyle = dark
+                ? "-fx-padding: 12 15; -fx-spacing: 10; -fx-cursor: hand; -fx-alignment: center-left; -fx-background-color: #007acc; -fx-background-radius: 5;"
+                : "-fx-padding: 12 15; -fx-spacing: 10; -fx-cursor: hand; -fx-alignment: center-left; -fx-background-color: #4caf50; -fx-background-radius: 5;";
+
+        // Réappliquer le style actif
+        HBox activeItem = getActiveMenuItem();
+        if (activeItem != null) {
+            dashboardMenuItem.setStyle(defaultStyle);
+            usersMenuItem.setStyle(defaultStyle);
+            culturesMenuItem.setStyle(defaultStyle);
+            stockMenuItem.setStyle(defaultStyle);
+            irrigationMenuItem.setStyle(defaultStyle);
+            betailMenuItem.setStyle(defaultStyle);
+            equipmentMenuItem.setStyle(defaultStyle);
+            activeItem.setStyle(activeStyle);
+        }
+    }
+
+    /**
+     * Retourne l'item de menu actuellement actif
+     */
+    private HBox getActiveMenuItem() {
+        if (dashboardView.isVisible())
+            return dashboardMenuItem;
+        if (betailMenuView.isVisible())
+            return betailMenuItem;
+        // Pour les autres vues, vérifier quel menu a été cliqué en dernier
+        return dashboardMenuItem; // Par défaut
+    }
+
+    /**
+     * Sauvegarde la préférence de thème
+     */
+    private void saveThemePreference() {
+        try {
+            java.util.prefs.Preferences prefs = java.util.prefs.Preferences.userNodeForPackage(MainController.class);
+            prefs.putBoolean("darkMode", isDarkMode);
+        } catch (Exception e) {
+            System.err.println("❌ Erreur lors de la sauvegarde du thème : " + e.getMessage());
+        }
+    }
+
+    /**
+     * Charge la préférence de thème sauvegardée
+     */
+    private void loadThemePreference() {
+        try {
+            java.util.prefs.Preferences prefs = java.util.prefs.Preferences.userNodeForPackage(MainController.class);
+            isDarkMode = prefs.getBoolean("darkMode", false);
+            // Attendre que la scène soit chargée
+            javafx.application.Platform.runLater(() -> applyTheme());
+        } catch (Exception e) {
+            System.err.println("❌ Erreur lors du chargement du thème : " + e.getMessage());
+        }
+    }
+
+    /**
+     * Met à jour les couleurs de la sidebar selon le thème
+     */
+    private void updateSidebarColors(boolean dark) {
+        if (sidebar != null && logoSection != null && footerSection != null) {
+            if (dark) {
+                // Dark mode colors
+                sidebar.setStyle("-fx-background-color: #252526; -fx-pref-width: 220; -fx-spacing: 0;");
+                logoSection.setStyle(
+                        "-fx-background-color: #1e1e1e; -fx-padding: 20 15; -fx-alignment: center; -fx-spacing: 5;");
+                footerSection.setStyle(
+                        "-fx-padding: 15; -fx-alignment: center; -fx-spacing: 10; -fx-background-color: #1e1e1e; -fx-border-color: #3e3e42; -fx-border-width: 1 0 0 0;");
+                themeToggle.setStyle(
+                        "-fx-background-color: #3e3e42; -fx-text-fill: #cccccc; -fx-padding: 8 15; -fx-font-size: 11; -fx-cursor: hand; -fx-background-radius: 4;");
+            } else {
+                // Light mode colors (green theme)
+                sidebar.setStyle("-fx-background-color: #2e7d32; -fx-pref-width: 220; -fx-spacing: 0;");
+                logoSection.setStyle(
+                        "-fx-background-color: #1b5e20; -fx-padding: 20 15; -fx-alignment: center; -fx-spacing: 5;");
+                footerSection.setStyle(
+                        "-fx-padding: 15; -fx-alignment: center; -fx-spacing: 10; -fx-background-color: #145214; -fx-border-color: #2e7d32; -fx-border-width: 1 0 0 0;");
+                themeToggle.setStyle(
+                        "-fx-background-color: #1b5e20; -fx-text-fill: white; -fx-padding: 8 15; -fx-font-size: 11; -fx-cursor: hand; -fx-background-radius: 4;");
+            }
+        }
     }
 }

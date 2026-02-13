@@ -1,0 +1,327 @@
+/* Professional Clean Dark Theme - Gestion Bétail */
+
+/* Root - Deep Dark */
+.root {
+    -fx-font-family: 'Segoe UI', 'Arial';
+    -fx-font-size: 12;
+    -fx-base: #1e1e1e;
+    -fx-background: #1e1e1e;
+}
+
+/* Buttons - Clean Dark */
+.button {
+    -fx-padding: 8 15;
+    -fx-border-radius: 4;
+    -fx-cursor: hand;
+    -fx-font-weight: 500;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-primary {
+    -fx-background-color: #0e639c;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1177bb;
+}
+
+.btn-success {
+    -fx-background-color: #0e639c;
+}
+
+.btn-success:hover {
+    -fx-background-color: #1177bb;
+}
+
+.btn-danger {
+    -fx-background-color: #f14c4c;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #ff6b6b;
+}
+
+.btn-secondary {
+    -fx-background-color: #3e3e42;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #4e4e52;
+}
+
+.btn-info {
+    -fx-background-color: #ce9178;
+}
+
+.btn-info:hover {
+    -fx-background-color: #dda68f;
+}
+
+/* Text Fields - Dark */
+.text-field {
+    -fx-padding: 8;
+    -fx-background-color: #2d2d30;
+    -fx-text-fill: #cccccc;
+    -fx-border-color: #3e3e42;
+    -fx-border-radius: 4;
+    -fx-font-size: 12;
+}
+
+.text-field:focused {
+    -fx-border-color: #007acc;
+    -fx-border-width: 2;
+}
+
+/* ComboBox - Dark */
+.combo-box {
+    -fx-background-color: #2d2d30;
+    -fx-padding: 8;
+    -fx-border-color: #3e3e42;
+    -fx-border-radius: 4;
+}
+
+.combo-box .list-cell {
+    -fx-background-color: #2d2d30;
+    -fx-text-fill: #cccccc;
+}
+
+.combo-box:focused {
+    -fx-border-color: #007acc;
+    -fx-border-width: 2;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #252526;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #252526;
+    -fx-text-fill: #cccccc;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #2a2d2e;
+}
+
+/* DatePicker - Dark */
+.date-picker {
+    -fx-background-color: #2d2d30;
+    -fx-padding: 8;
+    -fx-border-color: #3e3e42;
+    -fx-border-radius: 4;
+}
+
+.date-picker .text-field {
+    -fx-background-color: #2d2d30;
+    -fx-text-fill: #cccccc;
+}
+
+/* Labels - Light Text */
+.label {
+    -fx-text-fill: #cccccc;
+}
+
+/* Separator - Dark */
+.separator {
+    -fx-padding: 5;
+    -fx-background-color: #2d2d30;
+}
+
+.separator .line {
+    -fx-border-color: #3e3e42;
+}
+
+/* TextArea - Dark */
+.text-area {
+    -fx-padding: 8;
+    -fx-background-color: #2d2d30;
+    -fx-text-fill: #cccccc;
+    -fx-border-color: #3e3e42;
+    -fx-border-radius: 4;
+    -fx-font-size: 12;
+    -fx-control-inner-background: #2d2d30;
+}
+
+.text-area:focused {
+    -fx-border-color: #007acc;
+    -fx-border-width: 2;
+}
+
+.text-area .content {
+    -fx-background-color: #2d2d30;
+}
+
+/* Spinner - Dark */
+.spinner {
+    -fx-background-color: #2d2d30;
+    -fx-padding: 6;
+    -fx-border-color: #3e3e42;
+    -fx-border-radius: 4;
+}
+
+.spinner .text-field {
+    -fx-background-color: #2d2d30;
+    -fx-text-fill: #cccccc;
+}
+
+/* ScrollPane - Dark Background */
+.scroll-pane {
+    -fx-background-color: #1e1e1e;
+    -fx-padding: 15;
+}
+
+.scroll-pane:focused {
+    -fx-faint-focus-color: transparent;
+    -fx-focus-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: #1e1e1e;
+}
+
+.scroll-bar {
+    -fx-background-color: #1e1e1e;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #424242;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #4e4e4e;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #2d2d30;
+}
+
+/* Cards - Dark with Subtle Border */
+.card {
+    -fx-border-color: #3e3e42;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-color: #252526;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 8, 0, 0, 2);
+}
+
+.card:hover {
+    -fx-border-color: #007acc;
+    -fx-effect: dropshadow(gaussian, rgba(0, 122, 204, 0.3), 12, 0, 0, 3);
+}
+
+/* VBox and HBox */
+.vbox,
+.hbox {
+    -fx-spacing: 10;
+}
+
+/* GridPane */
+.grid-pane {
+    -fx-hgap: 10;
+    -fx-vgap: 10;
+}
+
+/* Header - Dark */
+.header {
+    -fx-background-color: #252526;
+    -fx-padding: 15;
+    -fx-border-color: #3e3e42;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-title {
+    -fx-font-size: 24;
+    -fx-text-fill: #cccccc;
+    -fx-font-weight: bold;
+}
+
+/* Tooltip - Dark */
+.tooltip {
+    -fx-background-color: #2d2d30;
+    -fx-text-fill: #cccccc;
+    -fx-padding: 8;
+    -fx-border-radius: 4;
+    -fx-font-size: 11;
+    -fx-border-color: #3e3e42;
+    -fx-border-width: 1;
+}
+
+/* Progress Bar - Blue Accent */
+.progress-bar {
+    -fx-padding: 0;
+    -fx-min-height: 30;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #007acc;
+}
+
+/* Menu - Dark */
+.menu-bar {
+    -fx-background-color: #252526;
+}
+
+.menu-bar .label {
+    -fx-text-fill: #cccccc;
+}
+
+.menu-item {
+    -fx-padding: 8 15;
+    -fx-background-color: #252526;
+}
+
+.menu-item:focused {
+    -fx-background-color: #007acc;
+}
+
+.menu-item .label {
+    -fx-text-fill: #cccccc;
+}
+
+/* Focus - Subtle */
+.button:focused,
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused,
+.text-area:focused {
+    -fx-font-smooth: lcd;
+}
+
+/* Dialog - Dark */
+.dialog-pane {
+    -fx-background-color: #252526;
+    -fx-font-size: 12;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #1e1e1e;
+    -fx-border-color: #3e3e42;
+    -fx-border-width: 0 0 1 0;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #cccccc;
+    -fx-font-size: 16;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .content {
+    -fx-background-color: #252526;
+}
+
+.dialog-pane .button-bar .button {
+    -fx-background-color: #3e3e42;
+    -fx-text-fill: #cccccc;
+    -fx-border-color: #3e3e42;
+    -fx-border-width: 1;
+}
+
+/* FlowPane */
+.flow-pane {
+    -fx-hgap: 20;
+    -fx-vgap: 20;
+    -fx-alignment: top-left;
+    -fx-padding: 10;
+}

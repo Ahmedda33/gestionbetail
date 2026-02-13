@@ -8,6 +8,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import services.BetailService;
 import services.SuiviSanteService;
+import utils.UserSession;
 
 import java.sql.SQLException;
 import java.time.LocalDate;
@@ -42,6 +43,9 @@ public class SuiviSanteFormController {
     @FXML
     private Label formTitle;
 
+    @FXML
+    private Button saveButton;
+
     private SuiviSanteService suiviService;
     private BetailService betailService;
     private SuiviSante currentSuivi;
@@ -57,6 +61,40 @@ public class SuiviSanteFormController {
         dateField.setValue(LocalDate.now());
         loadAnimaux();
         initializeTroupeauListener();
+
+        // Apply role-based restrictions
+        applyRoleRestrictions();
+    }
+
+    /**
+     * Applique les restrictions basées sur le rôle de l'utilisateur
+     */
+    private void applyRoleRestrictions() {
+        UserSession session = UserSession.getInstance();
+
+        if (!session.isAdmin()) {
+            // Disable all form fields for normal users (read-only mode)
+            troupeauField.setDisable(true);
+            animalField.setDisable(true);
+            dateField.setDisable(true);
+            diagnosticField.setDisable(true);
+            traitementField.setDisable(true);
+            veterinarieField.setDisable(true);
+            observationsField.setDisable(true);
+
+            // Hide save button for normal users
+            if (saveButton != null) {
+                saveButton.setVisible(false);
+                saveButton.setManaged(false);
+            }
+
+            // Update form title to indicate read-only mode
+            if (formTitle != null && currentSuivi != null) {
+                formTitle.setText("🔒 Consulter Suivi (Lecture seule)");
+            }
+
+            System.out.println("🔒 Mode Lecture Seule - Formulaire suivi désactivé pour utilisateur normal");
+        }
     }
 
     /**
@@ -127,6 +165,43 @@ public class SuiviSanteFormController {
      */
     public void setOnSaveCallback(Runnable callback) {
         this.onSaveCallback = callback;
+    }
+
+    /**
+     * Pré-sélectionne un animal dans le formulaire
+     * 
+     * @param animalId L'ID de l'animal à pré-sélectionner
+     */
+    public void setAnimalId(int animalId) {
+        // Attendre que les animaux soient chargés
+        new Thread(() -> {
+            // Attendre jusqu'à 3 secondes que les animaux soient chargés
+            int attempts = 0;
+            while (allAnimaux == null && attempts < 30) {
+                try {
+                    Thread.sleep(100);
+                    attempts++;
+                } catch (InterruptedException e) {
+                    break;
+                }
+            }
+
+            if (allAnimaux != null) {
+                // Trouver l'animal correspondant
+                for (Betail animal : allAnimaux) {
+                    if (animal.getId_betail() == animalId) {
+                        Platform.runLater(() -> {
+                            // Sélectionner le type de troupeau
+                            troupeauField.setValue(animal.getType());
+                            // Sélectionner l'animal
+                            String animalValue = animal.getType().toLowerCase() + " (" + animal.getId_betail() + ")";
+                            animalField.setValue(animalValue);
+                        });
+                        break;
+                    }
+                }
+            }
+        }).start();
     }
 
     /**

@@ -50,8 +50,8 @@
 
         <!-- Action Buttons -->
         <HBox spacing="8" style="-fx-alignment: center;">
-            <Button fx:id="editBtn" text="✏️ Éditer" styleClass="btn-info" style="-fx-padding: 8 15; -fx-font-size: 11;" onAction="#editSuivi"/>
-            <Button fx:id="deleteBtn" text="🗑️ Supprimer" styleClass="btn-danger" style="-fx-padding: 8 15; -fx-font-size: 11;" onAction="#deleteSuivi"/>
+            <Button fx:id="editBtn" text="Éditer" styleClass="btn-info" style="-fx-padding: 8 15; -fx-font-size: 11;" onAction="#editSuivi"/>
+            <Button fx:id="deleteBtn" text="Supprimer" styleClass="btn-danger" style="-fx-padding: 8 15; -fx-font-size: 11;" onAction="#deleteSuivi"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="statusBadge" style="-fx-padding: 4 8; -fx-background-color: #27ae60; -fx-text-fill: white; -fx-border-radius: 4; -fx-font-size: 10;"/>
         </HBox>

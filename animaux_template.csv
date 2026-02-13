@@ -1,0 +1,7 @@
+type,sexe,race,age,poids,etat_sante,parcelle_id
+Bovin,Mâle,Holstein,3,450,Bon,1
+Ovin,Femelle,Mérinos,2,65,Excellent,2
+Caprin,Mâle,Alpine,1,45,Bon,1
+Bovin,Femelle,Charolaise,4,520,Bon,1
+Ovin,Mâle,Suffolk,3,80,Moyen,2
+Poulet,Femelle,Leghorn,1,2.5,Excellent,3

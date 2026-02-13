@@ -17,31 +17,31 @@
             </columnConstraints>
 
             <!-- Troupeau Selection -->
-            <Label text="🐑 Troupeau :" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label text="Troupeau :" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
             <ComboBox fx:id="troupeauField" prefWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
             <!-- Animal Selection -->
-            <Label text="🐄 Animal :" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <Label text="Animal :" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
             <ComboBox fx:id="animalField" prefWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
             <!-- Date -->
-            <Label text="📅 Date :" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <Label text="Date :" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
             <DatePicker fx:id="dateField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
             <!-- Diagnostic -->
-            <Label text="🔍 Diagnostic :" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <Label text="Diagnostic :" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
             <TextArea fx:id="diagnosticField" wrapText="true" prefRowCount="3" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
             <!-- Traitement -->
-            <Label text="💊 Traitement :" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <Label text="Traitement :" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
             <TextArea fx:id="traitementField" wrapText="true" prefRowCount="3" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
             <!-- Vétérinaire -->
-            <Label text="👨‍⚕️ Vétérinaire :" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <Label text="Vétérinaire :" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
             <TextField fx:id="veterinarieField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
             <!-- Observations -->
-            <Label text="📝 Observations :" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+            <Label text="Observations :" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
             <TextArea fx:id="observationsField" wrapText="true" prefRowCount="3" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
         </GridPane>
     </ScrollPane>
@@ -50,7 +50,7 @@
 
     <HBox spacing="10" style="-fx-alignment: center-right;">
         <Button text="❌ Annuler" styleClass="btn-secondary" onAction="#cancel" style="-fx-padding: 10 20;"/>
-        <Button text="✅ Enregistrer" styleClass="btn-success" onAction="#save" style="-fx-padding: 10 20;"/>
+        <Button fx:id="saveButton" text="✅ Enregistrer" styleClass="btn-success" onAction="#save" style="-fx-padding: 10 20;"/>
     </HBox>
 
 </VBox>

@@ -3,7 +3,6 @@ package controllers;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import utils.MyDataBase;
@@ -19,19 +18,19 @@ public class MainApp extends Application {
         // Initialiser la connexion à la base de données
         MyDataBase.getInstance();
 
-        // Charger la vue principale
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/main.fxml"));
-        BorderPane root = loader.load();
+        // Charger l'écran de sélection de rôle
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/role_selection.fxml"));
+        javafx.scene.layout.StackPane root = loader.load();
 
         // Créer la scène
         Scene scene = new Scene(root, 1200, 700);
-        
+
         // Charger le stylesheet
         String cssResource = getClass().getResource("/css/styles.css").toExternalForm();
         scene.getStylesheets().add(cssResource);
-        
+
         // Configurer la fenêtre
-        primaryStage.setTitle("Gestion Bétail - Système de Gestion des Animaux");
+        primaryStage.setTitle("Gestion Bétail - Sélection de Rôle");
         primaryStage.setScene(scene);
         primaryStage.show();
 

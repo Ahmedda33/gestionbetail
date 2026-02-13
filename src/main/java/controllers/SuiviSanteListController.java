@@ -8,6 +8,7 @@ import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 import services.SuiviSanteService;
+import utils.UserSession;
 
 import java.io.IOException;
 import java.sql.SQLException;
@@ -31,6 +32,9 @@ public class SuiviSanteListController {
     @FXML
     private Label statusLabel;
 
+    @FXML
+    private Button addSuiviButton;
+
     private SuiviSanteService suiviService;
     private List<SuiviSante> allSuivis;
 
@@ -39,13 +43,43 @@ public class SuiviSanteListController {
         suiviService = new SuiviSanteService();
         initializeFilters();
         loadSuivis();
+
+        // Apply role-based restrictions
+        applyRoleRestrictions();
+    }
+
+    /**
+     * Applique les restrictions basées sur le rôle de l'utilisateur
+     */
+    private void applyRoleRestrictions() {
+        UserSession session = UserSession.getInstance();
+
+        if (session.isAdmin()) {
+            // Hide add button for admin users (read-only access)
+            if (addSuiviButton != null) {
+                addSuiviButton.setVisible(false);
+                addSuiviButton.setManaged(false);
+            }
+
+            System.out.println("👁️ Mode Administrateur - Accès en lecture seule");
+        } else {
+            System.out.println("✏️ Mode Utilisateur Normal - Accès complet CRUD");
+        }
     }
 
     /**
      * Initialise les filtres
      */
     private void initializeFilters() {
+        // Listener pour la recherche
         searchField.textProperty().addListener((obs, old, newVal) -> applyFilters());
+
+        // Initialiser le filtre vétérinaire
+        filterVeterinaire.getItems().addAll("Tous");
+        filterVeterinaire.setValue("Tous");
+
+        // Listener pour le filtre vétérinaire
+        filterVeterinaire.valueProperty().addListener((obs, old, newVal) -> applyFilters());
     }
 
     /**
@@ -82,6 +116,19 @@ public class SuiviSanteListController {
             return;
         }
 
+        // Peupler le filtre vétérinaire avec les vétérinaires uniques
+        String currentSelection = filterVeterinaire.getValue();
+        filterVeterinaire.getItems().clear();
+        filterVeterinaire.getItems().add("Tous");
+
+        allSuivis.stream()
+                .map(SuiviSante::getVeterinaire)
+                .distinct()
+                .sorted()
+                .forEach(vet -> filterVeterinaire.getItems().add(vet));
+
+        filterVeterinaire.setValue(currentSelection != null ? currentSelection : "Tous");
+
         for (SuiviSante suivi : allSuivis) {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/views/suivi_card.fxml"));
@@ -105,14 +152,22 @@ public class SuiviSanteListController {
             return;
 
         String searchText = searchField.getText().toLowerCase();
+        String selectedVet = filterVeterinaire.getValue();
 
         List<SuiviSante> filtered = allSuivis.stream()
                 .filter(s -> {
+                    // Filtre de recherche
                     boolean matchesSearch = searchText.isEmpty() ||
                             s.getDiagnostic().toLowerCase().contains(searchText) ||
                             s.getVeterinaire().toLowerCase().contains(searchText) ||
                             String.valueOf(s.getId_betail()).contains(searchText);
-                    return matchesSearch;
+
+                    // Filtre vétérinaire
+                    boolean matchesVet = selectedVet == null ||
+                            selectedVet.equals("Tous") ||
+                            s.getVeterinaire().equals(selectedVet);
+
+                    return matchesSearch && matchesVet;
                 })
                 .toList();
 

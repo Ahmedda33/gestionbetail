@@ -68,6 +68,28 @@ public class SuiviSanteCardController {
         veterinarieLabel.setText(suivi.getVeterinaire());
         observationsLabel.setText(suivi.getObservations());
         statusBadge.setText("Enregistré");
+
+        // Apply role-based restrictions
+        applyRoleRestrictions();
+    }
+
+    /**
+     * Applique les restrictions basées sur le rôle de l'utilisateur
+     */
+    private void applyRoleRestrictions() {
+        utils.UserSession session = utils.UserSession.getInstance();
+
+        if (session.isAdmin()) {
+            // Hide edit and delete buttons for admin users (read-only access)
+            if (editBtn != null) {
+                editBtn.setVisible(false);
+                editBtn.setManaged(false);
+            }
+            if (deleteBtn != null) {
+                deleteBtn.setVisible(false);
+                deleteBtn.setManaged(false);
+            }
+        }
     }
 
     /**

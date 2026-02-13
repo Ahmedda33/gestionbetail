@@ -6,25 +6,39 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controllers.BetailListController">
     <top>
-        <VBox style="-fx-background-color: white; -fx-padding: 15; -fx-border-color: #ecf0f1; -fx-border-width: 0 0 1 0;">
+        <VBox styleClass="header">
             <HBox spacing="10" style="-fx-alignment: center-left;">
-                <Label text="🐄 Gestion des Animaux" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Gestion des Animaux" styleClass="header-title"/>
                 <Region HBox.hgrow="ALWAYS"/>
-                <TextField fx:id="searchField" promptText="🔍 Rechercher..." style="-fx-padding: 8; -fx-min-width: 200;"/>
-                <ComboBox fx:id="filterType" promptText="📋 Filtrer par type" style="-fx-padding: 8;"/>
-                <Button text="➕ Ajouter Animal" styleClass="btn-success" onAction="#addNewAnimal" style="-fx-padding: 10 20; -fx-font-size: 12;"/>
+                <TextField fx:id="searchField" promptText="Rechercher..." style="-fx-padding: 8; -fx-min-width: 200;"/>
+                <ComboBox fx:id="filterType" promptText="Filtrer par type" style="-fx-padding: 8;"/>
+                <Button fx:id="addAnimalButton" text="Ajouter Animal" styleClass="btn-success" onAction="#addNewAnimal" style="-fx-padding: 10 20; -fx-font-size: 12;"/>
+            </HBox>
+            
+            <!-- Bulk Operations Toolbar -->
+            <HBox spacing="10" style="-fx-alignment: center-left; -fx-padding: 10 0 0 0;">
+                <CheckBox fx:id="selectAllCheckbox" text="Select All" onAction="#toggleSelectAll"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="deleteSelectedButton" text="🗑️ Delete Selected" styleClass="btn-danger" onAction="#deleteSelected" style="-fx-padding: 8 15;"/>
+                <Button fx:id="importButton" text="📥 Import CSV" styleClass="btn-info" onAction="#importAnimals" style="-fx-padding: 8 15;"/>
+                <MenuButton fx:id="exportMenuButton" text="📤 Export" styleClass="btn-primary" style="-fx-padding: 8 15;">
+                    <items>
+                        <MenuItem text="Export to PDF" onAction="#exportToPdf"/>
+                        <MenuItem text="Export to Excel" onAction="#exportToExcel"/>
+                    </items>
+                </MenuButton>
             </HBox>
         </VBox>
     </top>
 
     <center>
-        <ScrollPane style="-fx-background-color: #ecf0f1; -fx-padding: 15;" fitToWidth="true">
+        <ScrollPane styleClass="scroll-pane" fitToWidth="true">
             <FlowPane fx:id="cardContainer" hgap="20" vgap="20" style="-fx-padding: 10; -fx-alignment: top-left;" prefWrapLength="1000"/>
         </ScrollPane>
     </center>
 
     <bottom>
-        <VBox style="-fx-background-color: white; -fx-padding: 10; -fx-border-color: #ecf0f1; -fx-border-width: 1 0 0 0;">
+        <VBox style="-fx-padding: 10; -fx-border-width: 1 0 0 0;">
             <HBox spacing="10" style="-fx-alignment: center-right;">
                 <Label fx:id="statusLabel" text="Animaux: 0" style="-fx-font-size: 12; -fx-text-fill: #7f8c8d;"/>
             </HBox>
